@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
-import { LadderClimberDiorama } from "@/components/HeroLadderDiorama";
+import { ArchitecturalWindowStage } from "@/components/ArchitecturalWindowStage";
 
 export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
   return (
@@ -34,31 +34,22 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
         </span>
       </div>
 
-      {/* Layer 1 (z-10): Monumental Film-Poster Title BEHIND the Dunes */}
+      {/* Layer 1 (z-25): Interactive Architectural Sliding Window Reveal + Title */}
       <div
         data-gsap="poster-title"
-        className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pt-6 pb-20 text-center will-change-transform sm:pt-8 sm:pb-28 md:pb-36"
+        className="relative z-[25] mx-auto flex w-full max-w-[1240px] flex-col items-center px-4 pt-5 pb-8 text-center will-change-transform sm:px-6 sm:pt-7 sm:pb-10"
       >
         <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.34em] text-[#D6AF38] sm:mb-4 sm:text-xs">
           DR. B.K. KAKATI ROAD · OPP. GURU NANAK SCHOOL
         </p>
-        <h1 className="font-display text-[3.1rem] font-semibold uppercase leading-[0.88] tracking-[-0.03em] text-[#FAF3DB] drop-shadow-[0_12px_36px_rgba(14,28,54,0.65)] sm:text-[5.2rem] md:text-[7rem] lg:text-[8.6rem]">
-          <span className="block">AGARWAL</span>
-          <span className="block">
-            <span className="relative inline-block">
-              <span className="bg-gradient-to-b from-[#FAF3DB] via-[#E5C158] to-[#9C7614] bg-clip-text text-transparent">
-                HARDWARE
-              </span>
-              <LadderClimberDiorama />
-            </span>
-          </span>
-        </h1>
+
+        <ArchitecturalWindowStage />
       </div>
 
-      {/* Layer 2 (z-20): Foreground Dunes + Brass Hardware Monolith Mask (sits OVER the lower title) */}
+      {/* Layer 2 (z-10): Foreground Dunes + Brass Hardware Monolith Silhouette */}
       <div
         data-gsap="poster-dunes"
-        className="pointer-events-none absolute inset-0 z-20 will-change-transform"
+        className="pointer-events-none absolute inset-0 z-10 will-change-transform"
         aria-hidden="true"
       >
         <Image
