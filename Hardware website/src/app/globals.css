@@ -47,6 +47,29 @@
     -webkit-text-size-adjust: 100%;
     background-color: var(--paper);
     color: var(--ink);
+    scrollbar-width: thin;
+    scrollbar-color: #D6AF38 #0E1C36;
+  }
+
+  /* Custom Machined Brass & Navy Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0E1C36;
+    border-left: 1px solid rgba(214, 175, 56, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #E5C458 0%, #D6AF38 55%, #9C7614 100%);
+    border-radius: 9999px;
+    border: 2px solid #0E1C36;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FAF3DB 0%, #D6AF38 60%, #B68E1E 100%);
   }
 
   body {

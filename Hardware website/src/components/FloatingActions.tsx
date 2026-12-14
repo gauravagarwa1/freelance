@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { LayoutGrid, Phone, Tag } from "lucide-react";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/data/business";
+import { HardwareScroller } from "./HardwareScroller";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function FloatingActions({ onOpenQuote }: { onOpenQuote: () => void }) {
@@ -33,24 +34,8 @@ export function FloatingActions({ onOpenQuote }: { onOpenQuote: () => void }) {
         </span>
       </motion.a>
 
-      {/* Desktop Right-Edge Vertical Quote Tab */}
-      <motion.button
-        type="button"
-        onClick={onOpenQuote}
-        whileHover={{ x: -3 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 360, damping: 24 }}
-        aria-label="Open Request Best Price drawer"
-        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 cursor-pointer flex-col items-center gap-2 rounded-l-2xl border border-r-0 border-[#D6AF38]/40 bg-gradient-to-b from-[#172B4E] to-[#0E1C36] px-2.5 py-4 text-white shadow-[-8px_10px_26px_-10px_rgba(14,28,54,0.5)] sm:flex"
-      >
-        <Tag className="h-4 w-4 text-[#D6AF38]" aria-hidden="true" />
-        <span
-          className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em]"
-          style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-        >
-          Get Best Price
-        </span>
-      </motion.button>
+      {/* Desktop Right-Edge Hardware Measuring Rail & Caliper Scroller */}
+      <HardwareScroller onOpenQuote={onOpenQuote} />
 
       {/* Desktop Right Animated WhatsApp Logo FAB */}
       <motion.a
