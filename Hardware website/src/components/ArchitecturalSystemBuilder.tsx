@@ -121,7 +121,7 @@ export function ArchitecturalSystemBuilder({
   return (
     <section
       id="blueprint"
-      className="relative overflow-hidden border-t border-[#172B4E]/12 bg-[#0E1C36] py-20 text-white sm:py-24"
+      className="relative overflow-hidden border-t border-[#172B4E]/12 bg-[#0E1C36] py-14 text-white sm:py-16"
     >
       {/* Subtle Architectural Grid Backdrop */}
       <div

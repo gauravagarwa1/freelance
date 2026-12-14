@@ -166,16 +166,19 @@ export function WhyBuySection({ categoryCount }: { categoryCount?: number }) {
   );
 
   return (
-    <section id="about" className="relative py-20 sm:py-24">
+    <section
+      id="about"
+      className="drafting-grid relative border-b border-[#172B4E]/10 py-14 sm:py-16"
+    >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-7">
         {/* Section Header */}
         <div
           data-gsap="scroll-title"
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end will-change-transform"
+          className="flex flex-col justify-between gap-5 border-b border-[#172B4E]/10 pb-8 lg:flex-row lg:items-end will-change-transform"
         >
           <div className="max-w-[720px]">
             <span className="eyebrow-rule">Why Buy From Agarwal Hardware</span>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
+            <h2 className="mt-3.5 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
               Wholesale-grade stock.{" "}
               <em className="font-display italic font-normal text-[#9C7614]">
                 Built for Guwahati sites.
@@ -183,14 +186,20 @@ export function WhyBuySection({ categoryCount }: { categoryCount?: number }) {
             </h2>
           </div>
 
-          <p className="max-w-[44ch] text-base text-[#3D4C63]">
-            Transparent rates, ready counter stock, and genuine architectural
-            hardware on Dr. B.K. Kakati Road.
-          </p>
+          <div className="flex flex-col items-start gap-2.5 lg:items-end">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D6AF38]/50 bg-[#FAF3DB] px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E]">
+              <span className="h-2 w-2 rounded-full bg-[#2E6B4E] animate-pulse" aria-hidden="true" />
+              <span>Dr. B.K. Kakati Road · Ulubari</span>
+            </span>
+            <p className="max-w-[44ch] text-sm text-[#3D4C63] sm:text-base lg:text-right">
+              Transparent rates, ready counter stock, and genuine architectural
+              hardware under one roof.
+            </p>
+          </div>
         </div>
 
         {/* 3-Column Interactive Value Proposition Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3">
           {VALUE_PROPS.map((prop, index) => (
             <ValueCard key={prop.id} prop={prop} index={index} />
           ))}

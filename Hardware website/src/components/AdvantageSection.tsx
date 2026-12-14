@@ -15,7 +15,7 @@ export function AdvantageSection({
   const current = ADVANTAGE_ITEMS[activeIndex] ?? ADVANTAGE_ITEMS[0];
 
   return (
-    <section id="advantage" className="py-20 sm:py-24">
+    <section id="advantage" className="drafting-grid border-t border-[#172B4E]/10 py-14 sm:py-16">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-7">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: Editorial Showroom Media + Active Highlight Card */}

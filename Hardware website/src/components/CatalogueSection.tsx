@@ -43,14 +43,14 @@ export function CatalogueSection({
   return (
     <section
       id="catalogue"
-      className="border-t border-[#172B4E]/10 bg-[#EDF1F6]/65 py-20 sm:py-24"
+      className="drafting-grid border-t border-[#172B4E]/12 bg-[#EDF1F6]/75 py-14 sm:py-16"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-7">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#172B4E]/10 pb-8 lg:flex-row lg:items-end">
           <div data-gsap="scroll-title" className="max-w-[680px] will-change-transform">
             <span className="eyebrow-rule">The Agarwal Hardware Range</span>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
+            <h2 className="mt-3.5 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
               One wholesale &amp; retail catalogue for{" "}
               <em className="font-display italic font-normal text-[#9C7614]">
                 the entire build.
@@ -63,18 +63,23 @@ export function CatalogueSection({
               Filter by hardware line or inspect technical specifications across
               our {categories.length} stocked departments.
             </p>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 rounded-full border border-[#172B4E]/20 bg-white px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#172B4E] transition-colors hover:border-[#D6AF38] hover:bg-[#172B4E] hover:text-white"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#9C7614]" aria-hidden="true" />
-              <span>Add / Manage Products</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded-full border border-[#D6AF38]/55 bg-[#FAF3DB] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#172B4E] tabular-nums">
+                {categories.length} Active Ranges
+              </span>
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-2 rounded-full border border-[#172B4E]/20 bg-white px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#172B4E] transition-colors hover:border-[#D6AF38] hover:bg-[#172B4E] hover:text-white"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#9C7614]" aria-hidden="true" />
+                <span>Add / Manage Products</span>
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Search + Filter Bar */}
-        <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#172B4E]/12 bg-white/95 p-4 shadow-[0_12px_30px_-24px_rgba(23,43,78,0.2)]">
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#172B4E]/12 bg-white/95 p-4 shadow-[0_12px_30px_-24px_rgba(23,43,78,0.2)]">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex min-w-[240px] flex-1 items-center rounded-full border border-[#172B4E]/15 bg-[#F7F8FA] px-4 py-2.5 focus-within:border-[#D6AF38] focus-within:bg-white">
               <Search
