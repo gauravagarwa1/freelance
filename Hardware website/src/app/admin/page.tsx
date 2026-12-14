@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { HardwareCategory } from "@/data/catalogue";
 import type { StorageMode } from "@/lib/catalogue-store";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const PRESET_IMAGES = [
   { label: "Window Frames", value: "/images/window-frames.jpg" },
@@ -195,29 +196,32 @@ export default function AdminCataloguePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#172B4E]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#172B4E] transition-colors duration-300 dark:bg-[#091326] dark:text-[#F5F7FA]">
       {/* Header */}
-      <header className="border-b border-[#172B4E]/12 bg-white/95 backdrop-blur-md">
+      <header className="border-b border-[#172B4E]/12 bg-white/95 backdrop-blur-md dark:border-[#D6AF38]/20 dark:bg-[#091326]/95">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-7">
           <div className="flex items-center gap-3">
-            <Image
-              src="/images/agarwal-logo-mark.png"
-              alt="Agarwal Hardware Logo"
-              width={40}
-              height={45}
-              className="h-10 w-auto object-contain"
-            />
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#172B4E]/10">
+              <Image
+                src="/images/agarwal-logo-mark.png"
+                alt="Agarwal Hardware Logo"
+                width={40}
+                height={45}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
             <div>
-              <h1 className="font-display text-xl font-semibold text-[#172B4E]">
+              <h1 className="font-display text-xl font-semibold text-[#172B4E] dark:text-white">
                 Catalogue &amp; Product Manager
               </h1>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52606D]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52606D] dark:text-[#94A3B8]">
                 Agarwal Hardware · Ulubari, Guwahati
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle compact />
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] ${
                 storageMode === "vercel-blob"
@@ -265,23 +269,23 @@ export default function AdminCataloguePage() {
         )}
 
         {!unlocked ? (
-          <div className="mx-auto max-w-[440px] rounded-[24px] border border-[#172B4E]/12 bg-white p-8 shadow-sm">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF1F6] text-[#172B4E]">
+          <div className="mx-auto max-w-[440px] rounded-[24px] border border-[#172B4E]/12 bg-white p-8 shadow-sm dark:border-[#D6AF38]/25 dark:bg-[#0F1E3A]">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF1F6] text-[#172B4E] dark:bg-[#16294C] dark:text-[#D6AF38]">
               <Lock className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h2 className="mt-4 font-display text-2xl font-medium text-[#172B4E]">
+            <h2 className="mt-4 font-display text-2xl font-medium text-[#172B4E] dark:text-white">
               Store Admin Unlock
             </h2>
-            <p className="mt-1.5 text-sm text-[#52606D]">
+            <p className="mt-1.5 text-sm text-[#52606D] dark:text-[#94A3B8]">
               Enter your store passcode to add or remove hardware categories and
-              products. (Default passcode: <code className="font-mono font-semibold text-[#172B4E]">781008</code>)
+              products. (Default passcode: <code className="font-mono font-semibold text-[#172B4E] dark:text-[#D6AF38]">781008</code>)
             </p>
 
             <form onSubmit={handleUnlock} className="mt-6 space-y-4">
               <div>
                 <label
                   htmlFor="admin-pin"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#172B4E]"
+                  className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#172B4E] dark:text-[#FAF3DB]"
                 >
                   Admin Passcode
                 </label>
@@ -294,14 +298,14 @@ export default function AdminCataloguePage() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="Enter passcode…"
-                  className="mt-1.5 w-full rounded-xl border border-[#172B4E]/18 bg-[#F7F8FA] px-4 py-3 font-mono text-sm text-[#172B4E] focus:border-[#D6AF38] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#172B4E]/18 bg-[#F7F8FA] px-4 py-3 font-mono text-sm text-[#172B4E] focus:border-[#D6AF38] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#16294C] dark:text-white dark:focus:bg-[#1B325B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full cursor-pointer rounded-full bg-[#172B4E] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D6AF38] hover:text-[#172B4E] disabled:opacity-60"
+                className="w-full cursor-pointer rounded-full bg-[#172B4E] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D6AF38] hover:text-[#172B4E] disabled:opacity-60 dark:bg-[#D6AF38] dark:text-[#091326] dark:hover:bg-white"
               >
                 {saving ? "Verifying…" : "Unlock Catalogue Manager"}
               </button>

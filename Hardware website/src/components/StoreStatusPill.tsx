@@ -48,7 +48,7 @@ export function StoreStatusPill({ compact = false }: { compact?: boolean }) {
   if (!status) {
     return (
       <span
-        className="inline-flex items-center gap-2 rounded-full border border-[#172B4E]/14 bg-[#EDF1F6] px-3 py-1.5 font-mono text-[11px] font-medium tracking-wide text-[#3D4C63]"
+        className="inline-flex items-center gap-2 rounded-full border border-[#172B4E]/14 bg-[#EDF1F6] px-3 py-1.5 font-mono text-[11px] font-medium tracking-wide text-[#3D4C63] dark:border-white/15 dark:bg-[#132546] dark:text-[#CBD5E1]"
         aria-live="polite"
       >
         <span className="h-2 w-2 rounded-full bg-[#919BA4]" aria-hidden="true" />
@@ -61,8 +61,8 @@ export function StoreStatusPill({ compact = false }: { compact?: boolean }) {
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] font-medium tracking-wide transition-colors ${
         status.isOpen
-          ? "border-[#2E6B4E]/25 bg-[#E3EFE8] text-[#1F5139]"
-          : "border-[#D6AF38]/40 bg-[#FAF3DB] text-[#172B4E]"
+          ? "border-[#2E6B4E]/25 bg-[#E3EFE8] text-[#1F5139] dark:border-[#34D399]/30 dark:bg-[#2E6B4E]/25 dark:text-[#6EE7B7]"
+          : "border-[#D6AF38]/40 bg-[#FAF3DB] text-[#172B4E] dark:border-[#D6AF38]/35 dark:bg-[#16294C] dark:text-[#FAF3DB]"
       } ${compact ? "text-[10px] px-2.5 py-1" : ""}`}
       aria-live="polite"
       title="Live India Standard Time (IST) Store Status"

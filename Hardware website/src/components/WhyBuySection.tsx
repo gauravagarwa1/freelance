@@ -33,7 +33,7 @@ function ValueCard({
       data-gsap="scroll-card"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#172B4E]/14 bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#D6AF38] hover:shadow-[0_28px_60px_-28px_rgba(23,43,78,0.34)] sm:p-8"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#172B4E]/14 bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#D6AF38] hover:shadow-[0_28px_60px_-28px_rgba(23,43,78,0.34)] dark:border-[#D6AF38]/22 dark:bg-[#0F1E3A] sm:p-8"
     >
       {/* Dynamic Brass-Gold Cursor Spotlight */}
       <div
@@ -49,7 +49,7 @@ function ValueCard({
       <svg
         viewBox="0 0 80 80"
         fill="none"
-        className="pointer-events-none absolute -top-3 -right-3 h-24 w-24 text-[#172B4E]/[0.05] transition-transform duration-500 group-hover:rotate-45 group-hover:text-[#D6AF38]/25"
+        className="pointer-events-none absolute -top-3 -right-3 h-24 w-24 text-[#172B4E]/[0.05] transition-transform duration-500 group-hover:rotate-45 group-hover:text-[#D6AF38]/25 dark:text-white/[0.06]"
         aria-hidden="true"
       >
         <polygon
@@ -62,28 +62,28 @@ function ValueCard({
 
       <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5">
         <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6AF38]/45 bg-[#FAF3DB] text-[#172B4E] transition-colors duration-300 group-hover:bg-[#172B4E] group-hover:text-[#D6AF38]">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6AF38]/45 bg-[#FAF3DB] text-[#172B4E] transition-colors duration-300 group-hover:bg-[#172B4E] group-hover:text-[#D6AF38] dark:bg-[#16294C] dark:text-[#D6AF38] dark:group-hover:bg-[#D6AF38] dark:group-hover:text-[#091326]">
             <Icon className="h-6 w-6" aria-hidden="true" />
           </div>
-          <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#919BA4] tabular-nums transition-colors group-hover:text-[#9C7614]">
+          <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#919BA4] tabular-nums transition-colors group-hover:text-[#9C7614] dark:group-hover:text-[#D6AF38]">
             0{index + 1}
           </span>
         </div>
 
-        <h3 className="mt-5 font-display text-2xl font-medium leading-snug text-[#172B4E]">
+        <h3 className="mt-5 font-display text-2xl font-medium leading-snug text-[#172B4E] dark:text-white">
           {prop.title}
         </h3>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-[#3D4C63]">
+        <p className="mt-2.5 text-[15px] leading-relaxed text-[#3D4C63] dark:text-[#CBD5E1]">
           {prop.description}
         </p>
       </div>
 
-      <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-[#172B4E]/10 pt-4">
-        <span className="inline-block rounded-md bg-[#E3EFE8] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#1F5139]">
+      <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-[#172B4E]/10 pt-4 dark:border-white/10">
+        <span className="inline-block rounded-md bg-[#E3EFE8] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#1F5139] dark:bg-[#2E6B4E]/30 dark:text-[#6EE7B7]">
           {prop.highlight}
         </span>
         <ArrowUpRight
-          className="h-4 w-4 text-[#919BA4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#172B4E]"
+          className="h-4 w-4 text-[#919BA4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#172B4E] dark:group-hover:text-[#D6AF38]"
           aria-hidden="true"
         />
       </div>
@@ -174,24 +174,24 @@ export function WhyBuySection({ categoryCount }: { categoryCount?: number }) {
         {/* Section Header */}
         <div
           data-gsap="scroll-title"
-          className="flex flex-col justify-between gap-5 border-b border-[#172B4E]/10 pb-8 lg:flex-row lg:items-end will-change-transform"
+          className="flex flex-col justify-between gap-5 border-b border-[#172B4E]/10 pb-8 dark:border-white/10 lg:flex-row lg:items-end will-change-transform"
         >
           <div className="max-w-[720px]">
             <span className="eyebrow-rule">Why Buy From Agarwal Hardware</span>
-            <h2 className="mt-3.5 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
+            <h2 className="mt-3.5 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] dark:text-white sm:text-5xl">
               Wholesale-grade stock.{" "}
-              <em className="font-display italic font-normal text-[#9C7614]">
+              <em className="font-display italic font-normal text-[#9C7614] dark:text-[#D6AF38]">
                 Built for Guwahati sites.
               </em>
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-2.5 lg:items-end">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D6AF38]/50 bg-[#FAF3DB] px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E]">
-              <span className="h-2 w-2 rounded-full bg-[#2E6B4E] animate-pulse" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D6AF38]/50 bg-[#FAF3DB] px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E] dark:bg-[#16294C] dark:text-[#FAF3DB]">
+              <span className="h-2 w-2 rounded-full bg-[#2E6B4E] animate-pulse dark:bg-[#34D399]" aria-hidden="true" />
               <span>Dr. B.K. Kakati Road · Ulubari</span>
             </span>
-            <p className="max-w-[44ch] text-sm text-[#3D4C63] sm:text-base lg:text-right">
+            <p className="max-w-[44ch] text-sm text-[#3D4C63] dark:text-[#CBD5E1] sm:text-base lg:text-right">
               Transparent rates, ready counter stock, and genuine architectural
               hardware under one roof.
             </p>

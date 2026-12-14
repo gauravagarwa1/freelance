@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --paper: #F7F8FA;
@@ -17,7 +18,29 @@
   --green-soft: #E3EFE8;
   --line: rgba(23, 43, 78, 0.13);
   --line-soft: rgba(23, 43, 78, 0.08);
+  --grid-line: rgba(23, 43, 78, 0.04);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: #091326;
+  --white: #0F1E3A;
+  --cream: #132546;
+  --cream-2: #1B325B;
+  --ink: #F5F7FA;
+  --navy-deep: #060D1B;
+  --body: #CBD5E1;
+  --muted: #94A3B8;
+  --steel: #94A3B8;
+  --gold: #D6AF38;
+  --gold-deep: #E8C558;
+  --gold-soft: rgba(214, 175, 56, 0.16);
+  --green: #34D399;
+  --green-soft: rgba(46, 107, 78, 0.25);
+  --line: rgba(214, 175, 56, 0.22);
+  --line-soft: rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(214, 175, 56, 0.055);
 }
 
 @theme inline {
@@ -51,7 +74,6 @@
     scrollbar-color: #D6AF38 #0E1C36;
   }
 
-  /* Custom Machined Brass & Navy Scrollbar */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -80,6 +102,7 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     position: relative;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body::before {
@@ -90,7 +113,7 @@
     pointer-events: none;
     background:
       radial-gradient(900px 500px at 100% -5%, rgba(214, 175, 56, 0.09), transparent 60%),
-      radial-gradient(700px 500px at -10% 10%, rgba(23, 43, 78, 0.06), transparent 55%);
+      radial-gradient(700px 500px at -10% 10%, rgba(23, 43, 78, 0.08), transparent 55%);
   }
 
   main,
@@ -179,8 +202,8 @@
 
 .drafting-grid {
   background-image:
-    linear-gradient(to right, rgba(23, 43, 78, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 43, 78, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -218,9 +241,13 @@
   transition: opacity 0.45s var(--ease), transform 0.65s var(--ease);
 }
 
+html.dark .cat-card-photo {
+  opacity: 0.14;
+}
+
 .cat-card:hover .cat-card-photo,
 .cat-card:focus-within .cat-card-photo {
-  opacity: 0.22;
+  opacity: 0.24;
   transform: scale(1.05);
 }
 

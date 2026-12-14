@@ -454,7 +454,7 @@ export function ArchitecturalSystemBuilder({
           {/* Right: Zone Details + Interactive Material Quantity Estimator */}
           <div
             data-gsap="scroll-card"
-            className="flex flex-col justify-between rounded-[24px] border border-white/15 bg-white p-6 text-[#172B4E] shadow-2xl sm:p-8"
+            className="flex flex-col justify-between rounded-[24px] border border-white/15 bg-white p-6 text-[#172B4E] shadow-2xl dark:border-[#D6AF38]/30 dark:bg-[#0F1E3A] dark:text-[#F5F7FA] sm:p-8"
           >
             <div>
               <div className="flex items-start justify-between gap-4">
@@ -464,20 +464,20 @@ export function ArchitecturalSystemBuilder({
                     alt={zone.imageAlt}
                     width={72}
                     height={72}
-                    className="h-16 w-16 rounded-2xl border border-[#172B4E]/12 object-cover"
+                    className="h-16 w-16 rounded-2xl border border-[#172B4E]/12 object-cover dark:border-[#D6AF38]/25"
                   />
                   <div>
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9C7614]">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9C7614] dark:text-[#D6AF38]">
                       Zone {zone.code} · {zone.name}
                     </span>
-                    <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-[#172B4E]">
+                    <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-[#172B4E] dark:text-white">
                       {zone.headline}
                     </h3>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#3D4C63]">
+              <p className="mt-4 text-sm leading-relaxed text-[#3D4C63] dark:text-[#CBD5E1]">
                 {zone.summary}
               </p>
 
@@ -486,10 +486,10 @@ export function ArchitecturalSystemBuilder({
                 {zone.bomItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 rounded-xl border border-[#172B4E]/10 bg-[#F7F8FA] px-3.5 py-2.5 text-xs font-medium text-[#172B4E]"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#172B4E]/10 bg-[#F7F8FA] px-3.5 py-2.5 text-xs font-medium text-[#172B4E] dark:border-white/10 dark:bg-[#16294C] dark:text-[#F5F7FA]"
                   >
                     <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E6B4E]"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E6B4E] dark:text-[#34D399]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -499,15 +499,15 @@ export function ArchitecturalSystemBuilder({
 
               {/* Interactive Estimator for False Ceiling & Window Frames */}
               {zone.estimatorKind === "ceiling" && (
-                <div className="mt-5 rounded-2xl border border-[#D6AF38]/45 bg-[#FAF3DB]/65 p-4">
+                <div className="mt-5 rounded-2xl border border-[#D6AF38]/45 bg-[#FAF3DB]/65 p-4 dark:bg-[#16294C]/90">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E]">
-                      <Calculator className="h-3.5 w-3.5 text-[#9C7614]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E] dark:text-[#FAF3DB]">
+                      <Calculator className="h-3.5 w-3.5 text-[#9C7614] dark:text-[#D6AF38]" aria-hidden="true" />
                       <span>Quick False Ceiling Estimator</span>
                     </span>
-                    <label htmlFor="ceiling-sqft" className="font-mono text-[11px] font-semibold text-[#172B4E]">
+                    <label htmlFor="ceiling-sqft" className="font-mono text-[11px] font-semibold text-[#172B4E] dark:text-white">
                       Area:{" "}
-                      <span className="text-[#9C7614] tabular-nums">{areaSqft} sq.ft</span>
+                      <span className="text-[#9C7614] dark:text-[#D6AF38] tabular-nums">{areaSqft} sq.ft</span>
                     </label>
                   </div>
                   <input
@@ -518,23 +518,23 @@ export function ArchitecturalSystemBuilder({
                     step={20}
                     value={areaSqft}
                     onChange={(e) => setAreaSqft(Number(e.target.value))}
-                    className="mt-3 w-full accent-[#172B4E]"
+                    className="mt-3 w-full accent-[#172B4E] dark:accent-[#D6AF38]"
                   />
-                  <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] text-[#172B4E] sm:grid-cols-4">
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">BOARDS</span>
+                  <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] text-[#172B4E] dark:text-white sm:grid-cols-4">
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">BOARDS</span>
                       <strong className="tabular-nums">~{ceilingBoards} pcs</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">GI CEILING</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">GI CEILING</span>
                       <strong className="tabular-nums">~{ceilingSections} len</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">L-PERIMETER</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">L-PERIMETER</span>
                       <strong className="tabular-nums">~{perimeterAngles} len</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">SCREWS</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">SCREWS</span>
                       <strong className="tabular-nums">~{drywallScrews} pcs</strong>
                     </div>
                   </div>
@@ -542,15 +542,15 @@ export function ArchitecturalSystemBuilder({
               )}
 
               {zone.estimatorKind === "window" && (
-                <div className="mt-5 rounded-2xl border border-[#D6AF38]/45 bg-[#FAF3DB]/65 p-4">
+                <div className="mt-5 rounded-2xl border border-[#D6AF38]/45 bg-[#FAF3DB]/65 p-4 dark:bg-[#16294C]/90">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E]">
-                      <Maximize2 className="h-3.5 w-3.5 text-[#9C7614]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#172B4E] dark:text-[#FAF3DB]">
+                      <Maximize2 className="h-3.5 w-3.5 text-[#9C7614] dark:text-[#D6AF38]" aria-hidden="true" />
                       <span>Quick Window Hardware Estimator</span>
                     </span>
-                    <label htmlFor="window-count" className="font-mono text-[11px] font-semibold text-[#172B4E]">
+                    <label htmlFor="window-count" className="font-mono text-[11px] font-semibold text-[#172B4E] dark:text-white">
                       Windows:{" "}
-                      <span className="text-[#9C7614] tabular-nums">{windowCount} units</span>
+                      <span className="text-[#9C7614] dark:text-[#D6AF38] tabular-nums">{windowCount} units</span>
                     </label>
                   </div>
                   <input
@@ -561,23 +561,23 @@ export function ArchitecturalSystemBuilder({
                     step={1}
                     value={windowCount}
                     onChange={(e) => setWindowCount(Number(e.target.value))}
-                    className="mt-3 w-full accent-[#172B4E]"
+                    className="mt-3 w-full accent-[#172B4E] dark:accent-[#D6AF38]"
                   />
-                  <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] text-[#172B4E] sm:grid-cols-4">
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">SECTIONS</span>
+                  <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[11px] text-[#172B4E] dark:text-white sm:grid-cols-4">
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">SECTIONS</span>
                       <strong className="tabular-nums">~{windowTrackLengths} len</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">ROLLERS</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">ROLLERS</span>
                       <strong className="tabular-nums">{windowRollers} pcs</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">STAYS</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">STAYS</span>
                       <strong className="tabular-nums">{windowStays} pairs</strong>
                     </div>
-                    <div className="rounded-lg bg-white px-2.5 py-2">
-                      <span className="block text-[9px] text-[#52606D]">LOCKS</span>
+                    <div className="rounded-lg bg-white px-2.5 py-2 dark:bg-[#091326]">
+                      <span className="block text-[9px] text-[#52606D] dark:text-[#94A3B8]">LOCKS</span>
                       <strong className="tabular-nums">{windowLocks} sets</strong>
                     </div>
                   </div>
@@ -585,11 +585,11 @@ export function ArchitecturalSystemBuilder({
               )}
             </div>
 
-            <div className="mt-6 border-t border-[#172B4E]/10 pt-5">
+            <div className="mt-6 border-t border-[#172B4E]/10 pt-5 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => onOpenQuoteWithSpec(zone.categoryTitle)}
-                className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#172B4E] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D6AF38] hover:text-[#172B4E]"
+                className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#172B4E] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D6AF38] hover:text-[#172B4E] dark:bg-[#D6AF38] dark:text-[#091326] dark:hover:bg-white"
               >
                 <Wrench className="h-4 w-4 text-[#D6AF38] transition-colors group-hover:text-[#172B4E]" aria-hidden="true" />
                 <span>Get Best Price for {zone.name}</span>

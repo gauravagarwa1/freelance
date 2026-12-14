@@ -3,6 +3,7 @@ import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { ConsentProvider } from "@/components/ConsentProvider";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { FluidCursor } from "@/components/FluidCursor";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { BUSINESS_INFO } from "@/data/business";
 import "./globals.css";
 
@@ -104,9 +105,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen antialiased selection:bg-[#D6AF38]/25 selection:text-[#172B4E]">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ah_theme_v1');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[#F7F8FA] text-[#172B4E] antialiased selection:bg-[#D6AF38]/25 selection:text-[#172B4E] dark:bg-[#091326] dark:text-[#F5F7FA] dark:selection:text-[#FAF3DB]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#172B4E] focus:px-5 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-white"
@@ -117,11 +126,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <ConsentProvider>
-          <FluidCursor />
-          {children}
-          <CookieConsentBanner />
-        </ConsentProvider>
+        <ThemeProvider>
+          <ConsentProvider>
+            <FluidCursor />
+            {children}
+            <CookieConsentBanner />
+          </ConsentProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

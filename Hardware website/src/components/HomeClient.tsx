@@ -59,7 +59,7 @@ export function HomeClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#172B4E]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#172B4E] transition-colors duration-300 dark:bg-[#091326] dark:text-[#F5F7FA]">
       <GsapScrollEffects />
       <TopTicker />
       <Navbar onOpenQuote={() => openQuoteModal()} />

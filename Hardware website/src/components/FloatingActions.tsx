@@ -58,16 +58,16 @@ export function FloatingActions({ onOpenQuote }: { onOpenQuote: () => void }) {
 
       {/* Mobile Sticky Bottom Thumb-Zone Dock (48px+ touch targets) */}
       <div
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#172B4E]/15 bg-[#F7F8FA]/96 px-2.5 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-15px_rgba(14,28,54,0.25)] backdrop-blur-md sm:hidden"
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#172B4E]/15 bg-[#F7F8FA]/96 px-2.5 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-15px_rgba(14,28,54,0.25)] backdrop-blur-md dark:border-[#D6AF38]/20 dark:bg-[#091326]/96 sm:hidden"
         role="region"
         aria-label="Thumb-zone quick actions"
       >
         <div className="grid grid-cols-4 gap-1.5">
           <a
             href={BUSINESS_INFO.contact.phoneHref}
-            className="inline-flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl border border-[#172B4E]/15 bg-white px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#172B4E]"
+            className="inline-flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl border border-[#172B4E]/15 bg-white px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#172B4E] dark:border-white/15 dark:bg-[#132546] dark:text-white"
           >
-            <Phone className="h-4 w-4 text-[#9C7614]" aria-hidden="true" />
+            <Phone className="h-4 w-4 text-[#9C7614] dark:text-[#D6AF38]" aria-hidden="true" />
             <span>Call</span>
           </a>
 
@@ -83,18 +83,18 @@ export function FloatingActions({ onOpenQuote }: { onOpenQuote: () => void }) {
 
           <a
             href="#catalogue"
-            className="inline-flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl border border-[#172B4E]/15 bg-white px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#172B4E]"
+            className="inline-flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-xl border border-[#172B4E]/15 bg-white px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-[#172B4E] dark:border-white/15 dark:bg-[#132546] dark:text-white"
           >
-            <LayoutGrid className="h-4 w-4 text-[#172B4E]" aria-hidden="true" />
+            <LayoutGrid className="h-4 w-4 text-[#172B4E] dark:text-[#D6AF38]" aria-hidden="true" />
             <span>Range</span>
           </a>
 
           <button
             type="button"
             onClick={onOpenQuote}
-            className="inline-flex min-h-[46px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl bg-[#172B4E] px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-white"
+            className="inline-flex min-h-[46px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl bg-[#172B4E] px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.04em] text-white dark:bg-[#D6AF38] dark:text-[#091326]"
           >
-            <Tag className="h-4 w-4 text-[#D6AF38]" aria-hidden="true" />
+            <Tag className="h-4 w-4 text-[#D6AF38] dark:text-[#091326]" aria-hidden="true" />
             <span>Quote</span>
           </button>
         </div>

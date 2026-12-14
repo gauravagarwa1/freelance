@@ -119,14 +119,14 @@ export function QuoteModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.99 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 max-h-[92vh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-[#172B4E]/15 bg-[#F7F8FA] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[24px] sm:p-8"
+            className="relative z-10 max-h-[92vh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-[#172B4E]/15 bg-[#F7F8FA] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:border-[#D6AF38]/30 dark:bg-[#091326] sm:rounded-[24px] sm:p-8"
           >
-            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#172B4E]/15 sm:hidden" aria-hidden="true" />
+            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#172B4E]/15 dark:bg-white/20 sm:hidden" aria-hidden="true" />
             <button
               type="button"
               onClick={resetAndClose}
               aria-label="Close quote request modal"
-              className="absolute top-5 right-5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#172B4E]/15 bg-white text-[#172B4E] transition-colors hover:border-[#D6AF38] hover:text-[#9C7614]"
+              className="absolute top-5 right-5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#172B4E]/15 bg-white text-[#172B4E] transition-colors hover:border-[#D6AF38] hover:text-[#9C7614] dark:border-white/15 dark:bg-[#132546] dark:text-white dark:hover:border-[#D6AF38]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -134,11 +134,11 @@ export function QuoteModal({
             <span className="eyebrow-rule">Ulubari Counter Quote Desk</span>
             <h3
               id="quote-modal-title"
-              className="mt-3 pr-10 font-display text-2xl font-medium text-[#172B4E] sm:text-3xl"
+              className="mt-3 pr-10 font-display text-2xl font-medium text-[#172B4E] dark:text-white sm:text-3xl"
             >
               Request Best Price
             </h3>
-            <p className="mt-1.5 text-sm text-[#3D4C63]">
+            <p className="mt-1.5 text-sm text-[#3D4C63] dark:text-[#CBD5E1]">
               Select your hardware categories and share your quantities for
               wholesale or retail pricing from Agarwal Hardware.
             </p>
@@ -213,11 +213,11 @@ export function QuoteModal({
                           aria-pressed={active}
                           className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.05em] transition-colors ${
                             active
-                              ? "border-[#172B4E] bg-[#172B4E] text-white"
-                              : "border-[#172B4E]/15 bg-white text-[#3D4C63] hover:border-[#D6AF38]"
+                              ? "border-[#172B4E] bg-[#172B4E] text-white dark:border-[#D6AF38] dark:bg-[#D6AF38] dark:text-[#091326]"
+                              : "border-[#172B4E]/15 bg-white text-[#3D4C63] hover:border-[#D6AF38] dark:border-white/15 dark:bg-[#132546] dark:text-[#CBD5E1]"
                           }`}
                         >
-                          {active && <Check className="h-3 w-3 text-[#D6AF38]" aria-hidden="true" />}
+                          {active && <Check className="h-3 w-3 text-[#D6AF38] dark:text-[#091326]" aria-hidden="true" />}
                           <span>{cat.shortTitle}</span>
                         </button>
                       );
@@ -229,7 +229,7 @@ export function QuoteModal({
                 <div>
                   <label
                     htmlFor="quote-buyer-role"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614]"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614] dark:text-[#D6AF38]"
                   >
                     Order Type
                   </label>
@@ -238,7 +238,7 @@ export function QuoteModal({
                     name="buyerRole"
                     value={buyerRole}
                     onChange={(e) => setBuyerRole(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] focus:border-[#D6AF38] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] focus:border-[#D6AF38] focus:outline-none dark:border-white/15 dark:bg-[#132546] dark:text-white"
                   >
                     {BUYER_ROLES.map((role) => (
                       <option key={role} value={role}>
@@ -253,7 +253,7 @@ export function QuoteModal({
                   <div>
                     <label
                       htmlFor="quote-name"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614] dark:text-[#D6AF38]"
                     >
                       Your Name *
                     </label>
@@ -266,14 +266,14 @@ export function QuoteModal({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Rajesh Sharma…"
-                      className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none dark:border-white/15 dark:bg-[#132546] dark:text-white"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="quote-phone"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614] dark:text-[#D6AF38]"
                     >
                       Phone / WhatsApp *
                     </label>
@@ -287,7 +287,7 @@ export function QuoteModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +91 92070 XXXXX…"
-                      className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none dark:border-white/15 dark:bg-[#132546] dark:text-white"
                     />
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export function QuoteModal({
                 <div>
                   <label
                     htmlFor="quote-requirement"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614]"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C7614] dark:text-[#D6AF38]"
                   >
                     Requirement / Item List
                   </label>
@@ -307,21 +307,21 @@ export function QuoteModal({
                     value={requirement}
                     onChange={(e) => setRequirement(e.target.value)}
                     placeholder="Mention sizes, quantities, or site location in Guwahati…"
-                    className="mt-1.5 w-full resize-y rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none"
+                    className="mt-1.5 w-full resize-y rounded-xl border border-[#172B4E]/15 bg-white px-4 py-3 text-sm text-[#172B4E] placeholder:text-[#919BA4] focus:border-[#D6AF38] focus:outline-none dark:border-white/15 dark:bg-[#132546] dark:text-white"
                   />
                 </div>
 
                 {/* Transparent Pricing & DPDP Consent Checkbox */}
-                <div className="space-y-3 rounded-xl border border-[#172B4E]/12 bg-white p-3.5">
-                  <p className="font-mono text-[10.5px] leading-relaxed text-[#52606D]">
-                    <strong className="text-[#172B4E]">Upfront Pricing:</strong>{" "}
+                <div className="space-y-3 rounded-xl border border-[#172B4E]/12 bg-white p-3.5 dark:border-white/15 dark:bg-[#0F1E3A]">
+                  <p className="font-mono text-[10.5px] leading-relaxed text-[#52606D] dark:text-[#94A3B8]">
+                    <strong className="text-[#172B4E] dark:text-white">Upfront Pricing:</strong>{" "}
                     Itemized product rates, applicable GST, and any local
                     Guwahati delivery charges are shared clearly before order
                     confirmation. Only essential enquiry details are collected.
                   </p>
                   <label
                     htmlFor="quote-consent"
-                    className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#3D4C63]"
+                    className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#3D4C63] dark:text-[#CBD5E1]"
                   >
                     <input
                       id="quote-consent"
@@ -330,7 +330,7 @@ export function QuoteModal({
                       checked={consentChecked}
                       onChange={(e) => setConsentChecked(e.target.checked)}
                       required
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#172B4E]/30 accent-[#172B4E]"
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#172B4E]/30 accent-[#172B4E] dark:accent-[#D6AF38]"
                     />
                     <span>
                       I consent to Agarwal Hardware collecting my name, phone
@@ -339,7 +339,7 @@ export function QuoteModal({
                       <Link
                         href="/privacy-policy"
                         onClick={resetAndClose}
-                        className="font-semibold text-[#172B4E] underline underline-offset-2 hover:text-[#9C7614]"
+                        className="font-semibold text-[#172B4E] underline underline-offset-2 hover:text-[#9C7614] dark:text-[#D6AF38]"
                       >
                         Privacy Policy
                       </Link>{" "}
@@ -347,7 +347,7 @@ export function QuoteModal({
                       <Link
                         href="/terms-and-conditions"
                         onClick={resetAndClose}
-                        className="font-semibold text-[#172B4E] underline underline-offset-2 hover:text-[#9C7614]"
+                        className="font-semibold text-[#172B4E] underline underline-offset-2 hover:text-[#9C7614] dark:text-[#D6AF38]"
                       >
                         Terms &amp; Conditions
                       </Link>{" "}
