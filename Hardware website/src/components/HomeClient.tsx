@@ -74,6 +74,7 @@ export function HomeClient({
           activeCategory={activeCategoryFilter}
           onSelectCategoryFilter={setActiveCategoryFilter}
           onExploreCategory={(category) => setSelectedCategoryModal(category)}
+          onOpenQuote={() => openQuoteModal()}
         />
         <AdvantageSection onOpenQuote={() => openQuoteModal()} />
         <EnquiryBanner onOpenQuote={openQuoteModal} />
