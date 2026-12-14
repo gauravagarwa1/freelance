@@ -43,13 +43,13 @@ export function GsapScrollEffects() {
         });
       }
 
-      // 2. Section Titles move subtly on scroll (keep opacity: 1 always)
+      // 2. Section Titles glide smoothly on scroll (always visible)
       gsap.utils.toArray<HTMLElement>("[data-gsap='scroll-title']").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 24 },
+          { y: 26 },
           {
-            y: -12,
+            y: -14,
             ease: "none",
             scrollTrigger: {
               trigger: el,
@@ -61,23 +61,37 @@ export function GsapScrollEffects() {
         );
       });
 
-      // 3. Staggered cards & advantage rows subtle elevation shift on scroll
+      // 3. Staggered cards & spec bars subtle vertical rise on scroll
       gsap.utils.toArray<HTMLElement>("[data-gsap='scroll-card']").forEach((el, idx) => {
-        const direction = idx % 2 === 0 ? 18 : 26;
+        const offset = 18 + (idx % 3) * 10;
         gsap.fromTo(
           el,
-          { y: direction },
+          { y: offset },
           {
             y: 0,
             ease: "power2.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 92%",
-              end: "top 62%",
+              start: "top 94%",
+              end: "top 64%",
               scrub: 0.45,
             },
           }
         );
+      });
+
+      // 4. Architectural blueprint hex ornaments rotate smoothly with scroll
+      gsap.utils.toArray<HTMLElement>("[data-gsap='scroll-rotate']").forEach((el) => {
+        gsap.to(el, {
+          rotation: 120,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el.parentElement ?? el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        });
       });
     });
 

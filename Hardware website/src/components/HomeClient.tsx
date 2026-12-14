@@ -74,7 +74,7 @@ export function HomeClient({
           onExploreCategory={(category) => setSelectedCategoryModal(category)}
         />
         <AdvantageSection onOpenQuote={() => openQuoteModal()} />
-        <EnquiryBanner onOpenQuote={() => openQuoteModal()} />
+        <EnquiryBanner onOpenQuote={openQuoteModal} />
       </main>
 
       <FooterSection

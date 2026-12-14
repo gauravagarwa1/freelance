@@ -12,22 +12,22 @@ export function FloatingActions({ onOpenQuote }: { onOpenQuote: () => void }) {
 
   return (
     <>
-      {/* Desktop Left Floating Call Pill (Navy + Gold) */}
+      {/* Desktop Left Floating Call Pill (compact Navy + Gold) */}
       <motion.a
         href={BUSINESS_INFO.contact.phoneHref}
         whileHover={{ y: -3, scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         transition={{ type: "spring", stiffness: 360, damping: 24 }}
-        className="fixed bottom-6 left-6 z-40 hidden items-center gap-3 rounded-full border border-[#D6AF38]/40 bg-gradient-to-r from-[#172B4E] to-[#0E1C36] py-2.5 pr-5 pl-3 text-white shadow-[0_14px_30px_-8px_rgba(14,28,54,0.55)] sm:inline-flex"
+        className="fixed bottom-5 left-5 z-40 hidden items-center gap-2.5 rounded-full border border-[#D6AF38]/40 bg-gradient-to-r from-[#172B4E] to-[#0E1C36] py-2 pr-4 pl-2.5 text-white shadow-[0_14px_30px_-8px_rgba(14,28,54,0.55)] sm:inline-flex"
       >
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D6AF38] text-[#172B4E]">
-          <Phone className="h-4 w-4" aria-hidden="true" />
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#D6AF38] text-[#172B4E]">
+          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
         <span className="flex flex-col text-left leading-tight">
-          <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#D6AF38]">
-            Call for Best Price
+          <span className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-[#D6AF38]">
+            Call Counter
           </span>
-          <span className="text-sm font-semibold tabular-nums">
+          <span className="text-xs font-semibold tabular-nums">
             {BUSINESS_INFO.contact.phoneDisplay}
           </span>
         </span>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { BadgePercent, PackageCheck, ShieldCheck } from "lucide-react";
+import { useInView } from "framer-motion";
+import { ArrowUpRight, BadgePercent, PackageCheck, ShieldCheck } from "lucide-react";
 import { KPI_STATS, VALUE_PROPS } from "@/data/catalogue";
 
 const VALUE_ICONS = {
@@ -10,6 +10,92 @@ const VALUE_ICONS = {
   stock: PackageCheck,
   genuine: ShieldCheck,
 } as const;
+
+function ValueCard({
+  prop,
+  index,
+}: {
+  prop: (typeof VALUE_PROPS)[number];
+  index: number;
+}) {
+  const Icon = VALUE_ICONS[prop.id as keyof typeof VALUE_ICONS] ?? ShieldCheck;
+  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setSpot({ x, y, active: true });
+  };
+
+  return (
+    <article
+      data-gsap="scroll-card"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#172B4E]/14 bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#D6AF38] hover:shadow-[0_28px_60px_-28px_rgba(23,43,78,0.34)] sm:p-8"
+    >
+      {/* Dynamic Brass-Gold Cursor Spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(214, 175, 56, 0.16), transparent 65%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Precision Corner Architectural Crosshair SVG */}
+      <svg
+        viewBox="0 0 80 80"
+        fill="none"
+        className="pointer-events-none absolute -top-3 -right-3 h-24 w-24 text-[#172B4E]/[0.05] transition-transform duration-500 group-hover:rotate-45 group-hover:text-[#D6AF38]/25"
+        aria-hidden="true"
+      >
+        <polygon
+          points="40,6 70,23 70,57 40,74 10,57 10,23"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <circle cx="40" cy="40" r="14" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+
+      <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6AF38]/45 bg-[#FAF3DB] text-[#172B4E] transition-colors duration-300 group-hover:bg-[#172B4E] group-hover:text-[#D6AF38]">
+            <Icon className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#919BA4] tabular-nums transition-colors group-hover:text-[#9C7614]">
+            0{index + 1}
+          </span>
+        </div>
+
+        <h3 className="mt-5 font-display text-2xl font-medium leading-snug text-[#172B4E]">
+          {prop.title}
+        </h3>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-[#3D4C63]">
+          {prop.description}
+        </p>
+      </div>
+
+      <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-[#172B4E]/10 pt-4">
+        <span className="inline-block rounded-md bg-[#E3EFE8] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#1F5139]">
+          {prop.highlight}
+        </span>
+        <ArrowUpRight
+          className="h-4 w-4 text-[#919BA4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#172B4E]"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Bottom animated brass rule */}
+      <span
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#172B4E] via-[#D6AF38] to-[#172B4E] transition-transform duration-500 group-hover:scale-x-100"
+        aria-hidden="true"
+      />
+    </article>
+  );
+}
 
 function AnimatedStatValue({
   numericTarget,
@@ -36,7 +122,7 @@ function AnimatedStatValue({
       return;
     }
 
-    const duration = 1100;
+    const duration = 1150;
     const start = performance.now();
     let frameId = 0;
 
@@ -55,14 +141,14 @@ function AnimatedStatValue({
 
   if (displayText) {
     return (
-      <span className="font-display text-2xl font-semibold leading-tight text-[#172B4E] sm:text-[2rem]">
+      <span className="font-display text-2xl font-semibold leading-tight text-white sm:text-[2rem]">
         {displayText}
       </span>
     );
   }
 
   return (
-    <span className="font-display text-4xl font-semibold leading-none text-[#9C7614] tabular-nums sm:text-[2.85rem]">
+    <span className="font-display text-4xl font-semibold leading-none text-[#D6AF38] tabular-nums sm:text-[3rem]">
       {count.toLocaleString("en-IN")}
       {suffix}
     </span>
@@ -80,74 +166,67 @@ export function WhyBuySection({ categoryCount }: { categoryCount?: number }) {
   );
 
   return (
-    <section id="about" className="py-20 sm:py-24">
+    <section id="about" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-7">
         {/* Section Header */}
-        <div data-gsap="scroll-title" className="max-w-[720px] will-change-transform">
-          <span className="eyebrow-rule">Why Buy From Agarwal Hardware</span>
-          <h2 className="mt-4 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
-            Wholesale-grade stock.{" "}
-            <em className="font-display italic font-normal text-[#9C7614]">
-              Built for Guwahati sites.
-            </em>
-          </h2>
-          <p className="mt-4 max-w-[60ch] text-base text-[#3D4C63] sm:text-lg">
-            Whether you are outfitting a single residence or managing commercial
-            interiors, we keep genuine hardware ready at transparent market
-            rates on Dr. B.K. Kakati Road.
+        <div
+          data-gsap="scroll-title"
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end will-change-transform"
+        >
+          <div className="max-w-[720px]">
+            <span className="eyebrow-rule">Why Buy From Agarwal Hardware</span>
+            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.06] text-[#172B4E] sm:text-5xl">
+              Wholesale-grade stock.{" "}
+              <em className="font-display italic font-normal text-[#9C7614]">
+                Built for Guwahati sites.
+              </em>
+            </h2>
+          </div>
+
+          <p className="max-w-[44ch] text-base text-[#3D4C63]">
+            Transparent rates, ready counter stock, and genuine architectural
+            hardware on Dr. B.K. Kakati Road.
           </p>
         </div>
 
-        {/* 3-Column Value Proposition Grid */}
+        {/* 3-Column Interactive Value Proposition Grid */}
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {VALUE_PROPS.map((prop) => {
-            const Icon =
-              VALUE_ICONS[prop.id as keyof typeof VALUE_ICONS] ?? ShieldCheck;
-            return (
-              <motion.article
-                key={prop.id}
-                data-gsap="scroll-card"
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.99 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className="group flex flex-col justify-between rounded-[22px] border border-[#172B4E]/12 bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#D6AF38] hover:shadow-[0_24px_50px_-30px_rgba(23,43,78,0.3)] sm:p-8"
-              >
-                <div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6AF38]/40 bg-[#FAF3DB] text-[#172B4E] transition-colors group-hover:bg-[#172B4E] group-hover:text-[#D6AF38]">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-display text-2xl font-medium leading-snug text-[#172B4E]">
-                    {prop.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#3D4C63]">
-                    {prop.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#172B4E]/10 pt-4">
-                  <span className="inline-block rounded-md bg-[#E3EFE8] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#1F5139]">
-                    {prop.highlight}
-                  </span>
-                </div>
-              </motion.article>
-            );
-          })}
+          {VALUE_PROPS.map((prop, index) => (
+            <ValueCard key={prop.id} prop={prop} index={index} />
+          ))}
         </div>
 
-        {/* 4 Scroll-Triggered Animated KPI Counters */}
+        {/* High-Contrast Architectural Spec KPI Strip */}
         <div
           ref={statsRef}
-          className="mt-12 grid grid-cols-1 overflow-hidden rounded-[22px] border border-[#172B4E]/14 bg-white sm:grid-cols-2 lg:grid-cols-4"
+          data-gsap="scroll-card"
+          className="relative mt-10 grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#172B4E] bg-gradient-to-r from-[#0E1C36] via-[#172B4E] to-[#0E1C36] text-white shadow-[0_28px_60px_-32px_rgba(14,28,54,0.75)] sm:grid-cols-2 lg:grid-cols-4"
         >
+          {/* Subtle rotating hex ornament */}
+          <svg
+            data-gsap="scroll-rotate"
+            viewBox="0 0 120 120"
+            fill="none"
+            className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 text-[#D6AF38]/12"
+            aria-hidden="true"
+          >
+            <polygon
+              points="60,8 106,34 106,86 60,112 14,86 14,34"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <circle cx="60" cy="60" r="24" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+
           {resolvedStats.map((stat, idx) => (
             <div
               key={stat.id}
-              className={`flex flex-col justify-between p-7 sm:p-8 ${
+              className={`group relative flex flex-col justify-between p-7 transition-colors duration-300 hover:bg-white/[0.04] sm:p-8 ${
                 idx < resolvedStats.length - 1
-                  ? "border-b border-[#172B4E]/12 lg:border-r lg:border-b-0"
+                  ? "border-b border-white/12 lg:border-r lg:border-b-0"
                   : ""
               } ${idx === 1 ? "sm:border-r-0 lg:border-r" : ""} ${
-                idx === 0 || idx === 2 ? "sm:border-r sm:border-[#172B4E]/12" : ""
+                idx === 0 || idx === 2 ? "sm:border-r sm:border-white/12" : ""
               } ${idx >= 2 ? "sm:border-b-0" : ""}`}
             >
               <div>
@@ -159,10 +238,14 @@ export function WhyBuySection({ categoryCount }: { categoryCount?: number }) {
                 />
               </div>
               <div className="mt-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-[#172B4E]">
-                  {stat.label}
+                <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-[#D6AF38]">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-[#D6AF38] transition-transform duration-300 group-hover:scale-150"
+                    aria-hidden="true"
+                  />
+                  <span>{stat.label}</span>
                 </p>
-                <p className="mt-1 text-xs text-[#52606D]">{stat.sublabel}</p>
+                <p className="mt-1.5 text-xs text-white/70">{stat.sublabel}</p>
               </div>
             </div>
           ))}
