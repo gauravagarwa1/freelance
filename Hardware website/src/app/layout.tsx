@@ -36,27 +36,28 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title:
-    "Agarwal Hardware | Wholesale & Retail Architectural Hardware in Ulubari, Guwahati",
+    "Agarwal Hardware | Window Frames, False Ceiling & Architectural Hardware in Guwahati",
   description:
-    "Trusted architectural hardware, soft-close channels, hydraulic hinges, mortice handles, modular kitchen fittings, plumbing & power tools in Dr. B.K. Kakati Road, Ulubari, Guwahati. Wholesale & retail rates.",
+    "Trusted architectural hardware, aluminium window frame sections, false ceiling GI grids & gypsum, soft-close channels, hydraulic hinges, mortice handles, plumbing & power tools in Dr. B.K. Kakati Road, Ulubari, Guwahati.",
   icons: {
     icon: "/images/agarwal-logo-mark.png",
   },
   keywords: [
     "Agarwal Hardware Guwahati",
+    "False ceiling materials Guwahati",
+    "Aluminium window frame hardware Ulubari",
+    "GI ceiling channel gypsum Guwahati",
     "Hardware store Ulubari Guwahati",
     "Dr B.K. Kakati Road hardware",
     "Wholesale hardware Guwahati",
     "Modular kitchen fittings Guwahati",
     "Architectural hardware Assam",
-    "Soft close channels hinges Guwahati",
-    "Plumbing sanitaryware Sarabhati Ulubari",
   ],
   openGraph: {
     title:
-      "Agarwal Hardware — Architectural & Building Hardware in Ulubari, Guwahati",
+      "Agarwal Hardware — Window Frames, False Ceiling & Hardware in Ulubari, Guwahati",
     description:
-      "2000+ SKUs of soft-close channels, hydraulic hinges, mortice handles, kitchen fittings, aluminium profiles, plumbing & tools at wholesale & retail rates in Guwahati.",
+      "2000+ SKUs of aluminium window frames, false ceiling GI grids & panels, channels, hinges, handles, plumbing & tools at wholesale & retail rates in Guwahati.",
     type: "website",
     locale: "en_IN",
     siteName: "Agarwal Hardware",
@@ -74,7 +75,7 @@ export default function RootLayout({
     name: BUSINESS_INFO.name,
     telephone: "+91-92070-16976",
     description:
-      "Wholesaler, retailer, and contractor supplier of architectural hardware, modular kitchen fittings, locks, handles, profiles, plumbing, power tools, and waterproofing in Guwahati.",
+      "Wholesaler, retailer, and contractor supplier of aluminium window frames, false ceiling GI grids & panels, architectural hardware, modular kitchen fittings, locks, handles, profiles, plumbing, power tools, and waterproofing in Guwahati.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Dr. B.K. Kakati Road (Opposite Guru Nanak School), Ulubari / Sarabhati Area",

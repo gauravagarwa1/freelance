@@ -50,7 +50,7 @@ export interface AdvantageItem {
 }
 
 export const TICKER_ITEMS = [
-  "Trusted Hardware & Architectural Fittings in Guwahati",
+  "Architectural Hardware · Window Frames · False Ceiling Systems in Guwahati",
   "Wholesale & Retail Rates",
   "Contractor & Bulk Supply",
   "Mon–Sat 9:00 AM – 7:00 PM",
@@ -58,17 +58,33 @@ export const TICKER_ITEMS = [
 ];
 
 export const CATEGORY_MARQUEE_ITEMS = [
+  "Aluminium Window Frames",
+  "False Ceiling GI Grids & Gypsum",
   "Soft-Close Channels",
   "Hydraulic Hinges",
   "Mortice Handle Sets",
   "Modular Kitchen Fittings",
   "Sanitary & Bath Fittings",
   "Power Tools & Fasteners",
-  "Aluminium G & T Profiles",
+  "WPC Louvers & Profiles",
   "Waterproofing & Adhesives",
 ];
 
 export const PRODUCT_SHOWCASE_STRIP: ShowcaseProduct[] = [
+  {
+    id: "window-frames",
+    title: "Aluminium Window Sections & Stays",
+    category: "Window Frames",
+    categoryId: "window-frame-systems",
+    image: "/images/window-frames.jpg",
+  },
+  {
+    id: "false-ceiling",
+    title: "GI Ceiling Grid, Gypsum & WPC",
+    category: "False Ceiling",
+    categoryId: "false-ceiling-systems",
+    image: "/images/false-ceiling.jpg",
+  },
   {
     id: "telescopic-channel",
     title: "Telescopic SS Soft-Close Channel",
@@ -89,13 +105,6 @@ export const PRODUCT_SHOWCASE_STRIP: ShowcaseProduct[] = [
     category: "Locks & Handles",
     categoryId: "locks-handles-security",
     image: "/images/mortice-handles.jpg",
-  },
-  {
-    id: "door-closer",
-    title: "Heavy-Duty Door Closer",
-    category: "Hinges & Closers",
-    categoryId: "hinges-door-closers",
-    image: "/images/hydraulic-hinges.jpg",
   },
   {
     id: "magic-corner",
@@ -181,6 +190,68 @@ export const KPI_STATS: KpiStat[] = [
 ];
 
 export const HARDWARE_CATEGORIES: HardwareCategory[] = [
+  {
+    id: "window-frame-systems",
+    title: "Window Frame Systems & Hardware",
+    shortTitle: "Window Frames",
+    subtitle: "2/3-track aluminium & uPVC sections, friction stays, rollers & locks",
+    description:
+      "Complete sliding and casement window frame hardware: Domal/slim aluminium window sections, SS 304 friction stays, heavy-duty rollers, espagnolette multi-point handles, and EPDM weather gaskets.",
+    image: "/images/window-frames.jpg",
+    skuCount: "260+ SKUs",
+    tags: ["Aluminium Sections", "Friction Stays", "Rollers & Locks"],
+    popularItems: [
+      {
+        name: "2-Track & 3-Track Sliding Window Sections",
+        spec: "12 ft / 3.66m lengths · Heavy gauge Domal/slim",
+        finish: "Champagne / Matte Black / Ivory / Anodized",
+        supply: "Bundle & Project Lot",
+      },
+      {
+        name: "SS 304 Casement Friction Stay Hinges",
+        spec: "8\" to 24\" sizes · 4-bar heavy load",
+        finish: "Brushed Stainless Steel",
+        supply: "Pair & Carton",
+      },
+      {
+        name: "Multi-Point Espagnolette Window Handle & Rollers",
+        spec: "Double nylon bearing rollers + touch/crecent locks",
+        finish: "Powder Coated Black / White / Bronze",
+        supply: "Box & Retail",
+      },
+    ],
+  },
+  {
+    id: "false-ceiling-systems",
+    title: "False Ceiling Grids, Gypsum & Panels",
+    shortTitle: "False Ceiling",
+    subtitle: "GI perimeter/T-grid channels, gypsum boards, WPC/PVC louvers & anchors",
+    description:
+      "Full false ceiling framing and finishing materials for homes, offices, and showrooms: galvanized GI ceiling/perimeter channels, main & cross T-grids, moisture-resistant gypsum boards, WPC ceiling louvers, and drywall fasteners.",
+    image: "/images/false-ceiling.jpg",
+    skuCount: "230+ SKUs",
+    tags: ["GI Channels & T-Grid", "Gypsum Boards", "WPC / PVC Louvers"],
+    popularItems: [
+      {
+        name: "GI Ceiling Section, Intermediate & Perimeter L-Patta",
+        spec: "0.45mm / 0.55mm galvanized steel · 12 ft",
+        finish: "Hot-Dip Galvanized Zinc",
+        supply: "Bundle & Site Bulk",
+      },
+      {
+        name: "Main Tee, Cross Tee & Mineral/Gypsum Ceiling Tiles",
+        spec: "2x2 ft acoustic & 12.5mm gypsum boards",
+        finish: "Crisp White / Moisture-Guard",
+        supply: "Sheet & Box Lot",
+      },
+      {
+        name: "Fluted WPC / PVC Ceiling Panels & Drywall Anchors",
+        spec: "SoFFit & louver panels + black gypsum screws & butterfly clips",
+        finish: "Teak / Walnut / Charcoal",
+        supply: "Project & Retail",
+      },
+    ],
+  },
   {
     id: "channels-drawer-slides",
     title: "Channels & Drawer Slides",

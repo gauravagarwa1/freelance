@@ -6,12 +6,12 @@ import { buildWhatsAppUrl, BUSINESS_INFO } from "@/data/business";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const QUICK_LINES = [
+  "Window Frames",
+  "False Ceiling",
   "Channels & Slides",
   "Hydraulic Hinges",
   "Mortice Handles",
   "Modular Kitchen",
-  "Plumbing & Sanitary",
-  "Power Tools & Screws",
 ];
 
 export function EnquiryBanner({

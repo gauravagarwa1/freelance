@@ -8,6 +8,7 @@ import { StoreStatusPill } from "./StoreStatusPill";
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Blueprint", href: "#blueprint" },
   { label: "Catalogue", href: "#catalogue" },
   { label: "Advantage", href: "#advantage" },
   { label: "Contact", href: "#contact" },

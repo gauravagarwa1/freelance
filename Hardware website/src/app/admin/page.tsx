@@ -18,6 +18,8 @@ import type { HardwareCategory } from "@/data/catalogue";
 import type { StorageMode } from "@/lib/catalogue-store";
 
 const PRESET_IMAGES = [
+  { label: "Window Frames", value: "/images/window-frames.jpg" },
+  { label: "False Ceiling", value: "/images/false-ceiling.jpg" },
   { label: "Mortice Handles", value: "/images/mortice-handles.jpg" },
   { label: "Soft-Close Channels", value: "/images/soft-close-channels.jpg" },
   { label: "Hydraulic Hinges", value: "/images/hydraulic-hinges.jpg" },

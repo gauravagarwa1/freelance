@@ -7,6 +7,7 @@ import { GsapScrollEffects } from "@/components/GsapScrollEffects";
 import { HeroSection } from "@/components/HeroSection";
 import { MarqueeRibbons } from "@/components/MarqueeRibbons";
 import { WhyBuySection } from "@/components/WhyBuySection";
+import { ArchitecturalSystemBuilder } from "@/components/ArchitecturalSystemBuilder";
 import { CatalogueSection } from "@/components/CatalogueSection";
 import { CategoryModal } from "@/components/CategoryModal";
 import { AdvantageSection } from "@/components/AdvantageSection";
@@ -67,6 +68,7 @@ export function HomeClient({
         <HeroSection onOpenQuote={() => openQuoteModal()} />
         <MarqueeRibbons onSelectCategory={handleMarqueeCategorySelect} />
         <WhyBuySection categoryCount={categories.length} />
+        <ArchitecturalSystemBuilder onOpenQuoteWithSpec={openQuoteModal} />
         <CatalogueSection
           categories={categories}
           activeCategory={activeCategoryFilter}

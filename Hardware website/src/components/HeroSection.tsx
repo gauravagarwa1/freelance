@@ -69,9 +69,10 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Left: Tagline + Thumb-Friendly CTAs */}
           <div>
-            <p className="max-w-[48ch] font-display text-xl font-normal leading-snug text-white sm:text-2xl">
-              Architectural fittings, modular kitchen hardware, locks, plumbing
-              &amp; power tools—built for every Guwahati project.
+            <p className="max-w-[50ch] font-display text-xl font-normal leading-snug text-white sm:text-2xl">
+              Architectural fittings, aluminium window frames, false ceiling
+              grids, modular kitchen hardware &amp; power tools—built for every
+              Guwahati project.
             </p>
 
             {/* Primary CTAs — Large 48px+ Thumb Targets on Mobile */}
@@ -124,6 +125,16 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
           <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/15 bg-[#0E1C36]/80 p-3 backdrop-blur-md sm:grid-cols-4 lg:grid-cols-2">
             {[
               {
+                label: "Window Frames",
+                img: "/images/window-frames.jpg",
+                alt: "Aluminium sliding window frame sections, friction stays, and handles",
+              },
+              {
+                label: "False Ceiling",
+                img: "/images/false-ceiling.jpg",
+                alt: "Galvanized GI ceiling grid channels, gypsum board, and WPC louver",
+              },
+              {
                 label: "Mortice Sets",
                 img: "/images/mortice-handles.jpg",
                 alt: "Architectural brushed bronze mortice door handle set",
@@ -132,16 +143,6 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
                 label: "Soft-Close Slides",
                 img: "/images/soft-close-channels.jpg",
                 alt: "Telescopic stainless steel soft-close drawer channels",
-              },
-              {
-                label: "Kitchen Fittings",
-                img: "/images/kitchen-fittings.jpg",
-                alt: "Modular kitchen tandem drawer and magic corner unit",
-              },
-              {
-                label: "Sanitary & Tools",
-                img: "/images/plumbing-sanitary.jpg",
-                alt: "Sanitary mixer faucet and CPVC plumbing valves",
               },
             ].map((tile) => (
               <a
