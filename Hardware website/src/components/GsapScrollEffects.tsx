@@ -14,7 +14,21 @@ export function GsapScrollEffects() {
       // 1. Hero Title Behind the Dunes parallax scrub
       const posterTitle = document.querySelector("[data-gsap='poster-title']");
       const posterDunes = document.querySelector("[data-gsap='poster-dunes']");
+      const climberLift = document.querySelector("[data-gsap='climber-scroll-lift']");
       const heroTrigger = document.querySelector("#home");
+
+      if (climberLift && heroTrigger) {
+        gsap.to(climberLift, {
+          y: -26,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroTrigger,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.55,
+          },
+        });
+      }
 
       if (posterTitle && heroTrigger) {
         gsap.to(posterTitle, {

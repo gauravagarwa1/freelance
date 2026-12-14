@@ -3,10 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
-import {
-  LadderClimberDiorama,
-  RooftopPlumbArtisan,
-} from "@/components/HeroLadderDiorama";
+import { LadderClimberDiorama } from "@/components/HeroLadderDiorama";
 
 export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
   return (
@@ -46,15 +43,12 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
           DR. B.K. KAKATI ROAD · OPP. GURU NANAK SCHOOL
         </p>
         <h1 className="font-display text-[3.1rem] font-semibold uppercase leading-[0.88] tracking-[-0.03em] text-[#FAF3DB] drop-shadow-[0_12px_36px_rgba(14,28,54,0.65)] sm:text-[5.2rem] md:text-[7rem] lg:text-[8.6rem]">
+          <span className="block">AGARWAL</span>
           <span className="block">
             <span className="relative inline-block">
-              AGARWAL
-              <RooftopPlumbArtisan />
-            </span>
-          </span>
-          <span className="block text-[#D6AF38]">
-            <span className="relative inline-block">
-              HARDWARE
+              <span className="bg-gradient-to-b from-[#FAF3DB] via-[#E5C158] to-[#9C7614] bg-clip-text text-transparent">
+                HARDWARE
+              </span>
               <LadderClimberDiorama />
             </span>
           </span>
