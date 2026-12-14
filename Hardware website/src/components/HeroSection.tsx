@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
+import {
+  LadderClimberDiorama,
+  RooftopPlumbArtisan,
+} from "@/components/HeroLadderDiorama";
 
 export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
   return (
@@ -38,12 +42,22 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
         data-gsap="poster-title"
         className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-4 pt-6 pb-20 text-center will-change-transform sm:pt-8 sm:pb-28 md:pb-36"
       >
-        <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.34em] text-[#D6AF38] sm:text-xs">
+        <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.34em] text-[#D6AF38] sm:mb-4 sm:text-xs">
           DR. B.K. KAKATI ROAD · OPP. GURU NANAK SCHOOL
         </p>
         <h1 className="font-display text-[3.1rem] font-semibold uppercase leading-[0.88] tracking-[-0.03em] text-[#FAF3DB] drop-shadow-[0_12px_36px_rgba(14,28,54,0.65)] sm:text-[5.2rem] md:text-[7rem] lg:text-[8.6rem]">
-          AGARWAL
-          <span className="block text-[#D6AF38]">HARDWARE</span>
+          <span className="block">
+            <span className="relative inline-block">
+              AGARWAL
+              <RooftopPlumbArtisan />
+            </span>
+          </span>
+          <span className="block text-[#D6AF38]">
+            <span className="relative inline-block">
+              HARDWARE
+              <LadderClimberDiorama />
+            </span>
+          </span>
         </h1>
       </div>
 
