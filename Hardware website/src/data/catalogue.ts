@@ -53,8 +53,8 @@ export const TICKER_ITEMS = [
   "Architectural Hardware · Window Frames · False Ceiling Systems in Guwahati",
   "Wholesale & Retail Rates",
   "Contractor & Bulk Supply",
-  "Mon–Sat 9:00 AM – 7:00 PM",
-  "Call / WhatsApp: +91 92070 16976",
+  "Mon–Sat 9:00 AM – 7:00 PM · Estd. 2014",
+  "Call: +91 92070 16976 · WhatsApp Support: +91 76700 16976",
 ];
 
 export const CATEGORY_MARQUEE_ITEMS = [

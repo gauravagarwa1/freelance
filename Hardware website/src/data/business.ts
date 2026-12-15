@@ -1,6 +1,8 @@
 export const BUSINESS_INFO = {
   name: "Agarwal Hardware",
   legalEntity: "Agarwal Hardware (Proprietorship)",
+  gstin: "18AUFPA7001E1Z9",
+  estdYear: "2014",
   tagline: "Wholesaler · Retailer · Contractor Supply · Guwahati",
   locationBadge: "Ulubari · Guwahati",
   address: {
@@ -22,14 +24,15 @@ export const BUSINESS_INFO = {
   contact: {
     phoneDisplay: "+91 92070 16976",
     phoneHref: "tel:+919207016976",
-    whatsappDigits: "919207016976",
+    whatsappDigits: "917670016976",
+    whatsappDisplay: "+91 76700 16976",
     isPlaceholderNumber: false,
-    email: "enquiries@agarwalhardware.in",
+    email: "agarwalhardware007@gmail.com",
   },
   grievanceOfficer: {
     designation: "Grievance Officer (Store Proprietor)",
     name: "Store Proprietor, Agarwal Hardware",
-    email: "grievance@agarwalhardware.in",
+    email: "agarwalhardware007@gmail.com",
     phone: "+91 92070 16976",
     address:
       "Dr. B.K. Kakati Road (Opposite Guru Nanak School), Ulubari, Guwahati, Assam – 781008",

@@ -75,6 +75,9 @@ export default function RootLayout({
     "@type": "HardwareStore",
     name: BUSINESS_INFO.name,
     telephone: "+91-92070-16976",
+    email: BUSINESS_INFO.contact.email,
+    taxID: BUSINESS_INFO.gstin,
+    foundingDate: BUSINESS_INFO.estdYear,
     description:
       "Wholesaler, retailer, and contractor supplier of aluminium window frames, false ceiling GI grids & panels, architectural hardware, modular kitchen fittings, locks, handles, profiles, plumbing, power tools, and waterproofing in Guwahati.",
     address: {

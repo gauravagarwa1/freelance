@@ -19,7 +19,9 @@ export default function TermsAndConditionsPage() {
         <h2>1. Business Identity &amp; Scope</h2>
         <p>
           These Terms &amp; Conditions govern your use of this website and trade
-          enquiries placed with <strong>{BUSINESS_INFO.legalEntity}</strong>,{" "}
+          enquiries placed with <strong>{BUSINESS_INFO.legalEntity}</strong>{" "}
+          (Established {BUSINESS_INFO.estdYear} · GSTIN:{" "}
+          <strong>{BUSINESS_INFO.gstin}</strong>),{" "}
           {BUSINESS_INFO.address.line1}, {BUSINESS_INFO.address.line2}.
         </p>
       </section>

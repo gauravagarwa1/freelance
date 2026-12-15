@@ -30,7 +30,7 @@ export function HeroSection({ onOpenQuote }: { onOpenQuote: () => void }) {
           ULUBARI · GUWAHATI · ASSAM 781008
         </span>
         <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/80">
-          WHOLESALE · RETAIL · CONTRACTOR SUPPLY
+          ESTD. {BUSINESS_INFO.estdYear} · WHOLESALE · RETAIL · CONTRACTOR SUPPLY
         </span>
       </div>
 

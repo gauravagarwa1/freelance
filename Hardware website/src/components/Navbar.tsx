@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { StoreStatusPill } from "./StoreStatusPill";
 import { ThemeToggle } from "./ThemeToggle";
+import { BUSINESS_INFO } from "@/data/business";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -68,7 +69,7 @@ export function Navbar({ onOpenQuote }: { onOpenQuote: () => void }) {
               </span>
             </span>
             <span className="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#52606D] dark:text-[#94A3B8]">
-              ESTD. GUWAHATI · ULUBARI
+              ESTD. {BUSINESS_INFO.estdYear} · ULUBARI · GUWAHATI
             </span>
           </span>
         </a>

@@ -123,17 +123,31 @@ export function FooterSection({
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#919BA4]">
                       Trade &amp; Counter Desk
                     </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-white/90">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/90">
                       <a
                         href={BUSINESS_INFO.contact.phoneHref}
                         className="font-mono transition-colors hover:text-[#D6AF38]"
                       >
-                        {BUSINESS_INFO.contact.phoneDisplay}
+                        Call: {BUSINESS_INFO.contact.phoneDisplay}
                       </a>
-                      <span className="text-xs text-[#919BA4]">
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[#5EEAD4] transition-colors hover:text-[#D6AF38]"
+                      >
+                        WhatsApp: {BUSINESS_INFO.contact.whatsappDisplay}
+                      </a>
+                      <a
+                        href={`mailto:${BUSINESS_INFO.contact.email}`}
+                        className="text-xs text-[#919BA4] transition-colors hover:text-white"
+                      >
                         {BUSINESS_INFO.contact.email}
-                      </span>
+                      </a>
                     </div>
+                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#D6AF38]/90">
+                      GSTIN: {BUSINESS_INFO.gstin} · Estd. {BUSINESS_INFO.estdYear}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -223,7 +237,7 @@ export function FooterSection({
                   AGARWAL <span className="text-[#D6AF38]">HARDWARE</span>
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#919BA4]">
-                  ESTD. GUWAHATI
+                  ESTD. {BUSINESS_INFO.estdYear} · GUWAHATI
                 </p>
               </div>
             </div>
@@ -370,7 +384,7 @@ export function FooterSection({
                   className="inline-flex items-center gap-2 transition-[color,padding] duration-300 hover:pl-1.5 hover:text-white"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                  <span>WhatsApp</span>
+                  <span>WhatsApp ({BUSINESS_INFO.contact.whatsappDisplay})</span>
                 </a>
               </li>
               <li>
@@ -399,8 +413,8 @@ export function FooterSection({
         {/* Bottom Copyright + Animated Social Media Icons */}
         <div className="mt-14 flex flex-wrap items-center justify-between gap-5 border-t border-white/14 pt-7">
           <p className="font-mono text-[11px] tracking-[0.06em] text-[#919BA4]">
-            © 2026 {BUSINESS_INFO.legalEntity} · Dr. B.K. Kakati Road, Ulubari,
-            Guwahati – 781008 · All rights reserved.
+            © 2026 {BUSINESS_INFO.legalEntity} · GSTIN {BUSINESS_INFO.gstin} · Estd.{" "}
+            {BUSINESS_INFO.estdYear} · Dr. B.K. Kakati Road, Ulubari, Guwahati – 781008
           </p>
 
           <div className="flex items-center gap-3 pr-0 sm:pr-16">
